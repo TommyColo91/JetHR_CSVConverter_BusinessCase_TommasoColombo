@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Convertitore Turni — JetHR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <div class="help-bar">
+    <a href="https://www.loom.com/share/ba1945d38b784f1a89332054a076152e" target="_blank" class="help-link">▶ Video Tutorial</a>
+  </div>
+  <div class="container">
+    <div class="brand-header">
+      <h1>Convertitore Turni</h1>
+      <span class="brand-badge">CSV Converter</span>
+      
+    </div>
+
+    <div class="content">
+      <div class="form">
+        <div class="field">
+          <label for="codice">Codice azienda</label>
+          <input type="text" id="codice" placeholder="Es. 999" />
+        </div>
+
+        <div class="field">
+          <label for="file">File input</label>
+          <input type="file" id="file" accept=".xlsx" />
+        </div>
+
+        <button onclick="converti()">Converti⚡</button>
+      </div>
+<!--<div class="button-group">
+  <button onclick="converti()">Converti</button>
+  <button onclick="location.reload()" class="btn-secondary">Reimposta</button>
+</div> -->
+
+      <p id="errore" style="display: none;"></p>
+
+      <div id="risultato" style="display: none;">
+        <p id="messaggio"></p>
+        <a id="link-download" href="#">Scarica CSV</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <footer class="disclaimer">
+    Creato da <strong>Tommaso Colombo</strong> esclusivamente nell'ambito di un Business Case selettivo.
+    Qualsiasi utilizzo, riproduzione o distribuzione al di fuori di tale contesto è espressamente vietato.
+  </footer>
+
+</body>
+</html>
