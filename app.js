@@ -62,7 +62,7 @@ function converti() {
   errore.style.display = 'block';
   return;
 }*/
-//Verificao che sia presente un file
+  //Verificao che sia presente un file
   if (fileInput.files.length == 0) {
     errore.textContent = 'Seleziona un file.';
     errore.style.display = 'block';
@@ -99,7 +99,7 @@ nomeFoglio = wb.SheetNames.find(function(nome) {
   return nome.toLowerCase().indexOf('causali') == -1;
 }) || '';
 */
-//Verifica che esiste un foglio con i turni
+    //Verifica che esiste un foglio con i turni
     if (nomeFoglio == '') {
       errore.textContent = 'Nessun foglio turni trovato.';
       errore.style.display = 'block';
@@ -155,7 +155,7 @@ nomeFoglio = wb.SheetNames.find(function(nome) {
         blocks.push(bloccoCorrente);
         nomeMancanteSegnalato = false;
       } else if (!isEtichetta && bloccoCorrente != null) {
-       //2 riga non è etichetta MA c'è già un blocco aperto
+        //2 riga non è etichetta MA c'è già un blocco aperto
         avvisi.push('Etichetta non riconosciuta: "' + primaColonna + '" (dipendente: ' + bloccoCorrente.nome + '). Riga ignorata.');
       } else if (bloccoCorrente != null) {
         //3 riga è etichetta E c'è un blocco aperto
@@ -172,7 +172,7 @@ nomeFoglio = wb.SheetNames.find(function(nome) {
         }
       }
     } //End Ciclo 1
-//verifica che ci sia almeno un dipendete
+    //verifica che ci sia almeno un dipendete
     if (blocks.length == 0) {
       errore.textContent = 'Struttura file non riconosciuta.';
       errore.style.display = 'block';
@@ -333,6 +333,12 @@ nomeFoglio = wb.SheetNames.find(function(nome) {
       }//End Ciclo 3
     }// End Ciclo 2
 
+    if (righeOutput.length <= 1) {
+      errore.textContent = 'Nessun dato valido trovato nel file. Verifica la struttura del documento.';
+      errore.style.display = 'block';
+      return;
+    }
+
     // creo il file CSV e il link per scaricarlo
     var csvFinale = righeOutput.join('\r\n');
     var blob = new Blob([csvFinale], { type: 'text/csv' });
@@ -340,7 +346,13 @@ nomeFoglio = wb.SheetNames.find(function(nome) {
 
     var linkDownload = document.getElementById('link-download');
     linkDownload.href = url;
-    linkDownload.download = 'Turni_Jet_' + codice + '.csv';
+    if (avvisi.length == 0) {
+      linkDownload.download = 'Turni_Jet_' + codice + '.csv';
+    }
+    else {
+      linkDownload.download = 'Turni_Jet_' + codice + '_WErrors.csv';
+    }
+
     linkDownload.onclick = function () {
       setTimeout(function () { location.reload(); }, 1500);
     };
